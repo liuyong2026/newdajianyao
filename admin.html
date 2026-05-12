@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>新达建耀 · 后台管理</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f0eb;color:#333}
+.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1a0e08,#3a2218)}
+.login-box{background:#fff;border-radius:20px;padding:40px;width:380px;max-width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.login-box h1{font-size:22px;text-align:center;color:#e8873a;margin-bottom:6px}
+.login-box p{text-align:center;color:#999;font-size:13px;margin-bottom:28px}
+.login-box input{width:100%;padding:12px 16px;border:2px solid #eee;border-radius:10px;font-size:14px;margin-bottom:14px;outline:none;transition:border .2s}
+.login-box input:focus{border-color:#e8873a}
+.login-box button{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.login-box button:hover{opacity:.9}
+.admin-page{display:none}
+.admin-header{background:#fff;box-shadow:0 2px 20px rgba(0,0,0,0.06);padding:0 24px;position:sticky;top:0;z-index:100}
+.admin-nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.admin-nav .brand{font-size:18px;font-weight:800;color:#e8873a}
+.admin-nav .brand span{color:#333;font-weight:400}
+.admin-nav .user-info{display:flex;align-items:center;gap:16px;font-size:13px;color:#666}
+.admin-nav .user-info button{padding:6px 16px;border:none;border-radius:20px;background:#f5f0eb;color:#666;cursor:pointer;font-size:12px}
+.admin-nav .user-info button:hover{background:#e8873a;color:#fff}
+.admin-body{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:200px 1fr;gap:24px}
+.admin-sidebar{background:#fff;border-radius:14px;padding:16px 0;box-shadow:0 2px 12px rgba(0,0,0,0.04);height:fit-content;position:sticky;top:84px}
+.admin-sidebar .item{padding:12px 20px;cursor:pointer;font-size:14px;color:#555;transition:all .2s;border-left:3px solid transparent}
+.admin-sidebar .item:hover{background:#fef8f2;color:#e8873a}
+.admin-sidebar .item.active{background:#fff6ed;color:#e8873a;font-weight:600;border-left-color:#e8873a}
+.admin-main{min-height:500px}
+.admin-panel{display:none;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.admin-panel.active{display:block}
+.admin-panel h2{font-size:20px;margin-bottom:6px}
+.admin-panel .desc{font-size:13px;color:#888;margin-bottom:20px}
+.admin-panel .toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.admin-panel .toolbar button{padding:8px 18px;border:none;border-radius:8px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.admin-panel .toolbar button:hover{opacity:.9}
+.admin-panel .toolbar .btn-secondary{background:#f5f0eb;color:#555}
+.admin-panel .toolbar .btn-danger{background:#ff6b6b}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{background:#fafafa;padding:10px 12px;text-align:left;font-weight:600;color:#555;border-bottom:2px solid #eee}
+.admin-table td{padding:10px 12px;border-bottom:1px solid #f5f0eb;color:#666;vertical-align:middle}
+.admin-table td .actions{display:flex;gap:6px}
+.admin-table td .actions button{padding:4px 12px;border:none;border-radius:6px;font-size:12px;cursor:pointer}
+.admin-table td .actions .edit-btn{background:#fff6ed;color:#e8873a}
+.admin-table td .actions .del-btn{background:#fff0f0;color:#ff6b6b}
+.admin-table td .actions .edit-btn:hover{background:#e8873a;color:#fff}
+.admin-table td .actions .del-btn:hover{background:#ff6b6b;color:#fff}
+.empty-state{text-align:center;padding:40px;color:#aaa;font-size:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:4px}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:10px 12px;border:2px solid #eee;border-radius:8px;font-size:13px;outline:none;font-family:inherit;transition:border .2s}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:#e8873a}
+.form-grid textarea{min-height:80px;resize:vertical}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.form-actions button{padding:8px 22px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+.form-actions .save-btn{background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff}
+.form-actions .cancel-btn{background:#f5f0eb;color:#555}
+.form-actions .save-btn:hover{opacity:.9}
+.form-actions .cancel-btn:hover{background:#e0d8d0}
+.status-ok{color:#22c55e;font-weight:600}
+.status-empty{color:#aaa}
+@media(max-width:768px){
+  .admin-body{grid-template-columns:1fr}
+  .admin-sidebar{display:flex;gap:0;overflow-x:auto;padding:0;position:static}
+  .admin-sidebar .item{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;padding:12px 16px;font-size:13px}
+  .admin-sidebar .item.active{border-bottom-color:#e8873a;border-left-color:transparent}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- 登录页 -->
+<div class="login-page" id="loginPage">
+  <div class="login-box">
+    <h1>🔐 新达建耀 · 管理后台</h1>
+    <p>请输入管理员密码登录</p>
+    <input type="password" id="loginPass" placeholder="管理员密码" onkeydown="if(event.key==='Enter')doLogin()">
+    <button onclick="doLogin()">登录</button>
+    <p style="margin-top:14px;font-size:12px;color:#ccc;text-align:center">默认密码：admin123</p>
+  </div>
+</div>
+
+<!-- 管理后台 -->
+<div class="admin-page" id="adminPage">
+  <div class="admin-header">
+    <div class="admin-nav">
+      <div class="brand">新达建耀<span> · 管理后台</span></div>
+      <div class="user-info">
+        <span>👤 管理员</span>
+        <span id="loginTime"></span>
+        <button onclick="doLogout()">退出登录</button>
+      </div>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+      <div class="item active" data-panel="dashboard">📊 概览仪表盘</div>
+      <div class="item" data-panel="cases">🏠 案例管理</div>
+      <div class="item" data-panel="team">👥 团队管理</div>
+      <div class="item" data-panel="company">🏢 公司信息</div>
+      <div class="item" data-panel="ai">🤖 AI 配置</div>
+      <div class="item" data-panel="messages">📩 留言管理</div>
+      <div class="item" data-panel="password">🔐 修改密码</div>
+    </div>
+    <div class="admin-main" id="adminMain"></div>
+  </div>
+</div>
+
+<script>
+// ===== 存储管理 =====
+const DB = {
+  get(k,def=null){
+    try{const d=localStorage.getItem('ndjy_'+k);return d?JSON.parse(d):def}catch{return def}
+  },
+  set(k,v){localStorage.setItem('ndjy_'+k,JSON.stringify(v))}
+};
+
+// ===== 默认数据 =====
+function initData(){
+  if(!DB.get('initialized')){
+    DB.set('password','admin123');
+    DB.set('company',{name:'新达建耀建筑装饰有限公司',phone:'138-xxxx-xxxx',address:'XX市XX区XX路XX号',hours:'周一至周日 9:00-18:00',desc:'AI + 专业装修服务平台，上传毛坯房照片，AI 秒出装修效果图'});
+    DB.set('ai_config',{llmApiUrl:'/api/chat',llmModel:'gpt-4o-mini',imageGenApiUrl:'/api/image-gen',imageGenModel:'flux-schnell',cozeBotId:'',cozeEnabled:false,cozeApiUrl:'https://api.coze.cn/v1/workflow/run'});
+    DB.set('cases',[
+      {id:1,title:'保利云上 · 800㎡别墅',style:'现代简约',area:'800㎡',type:'别墅',img:'e8d5c4',desc:'全屋现代简约设计，开放式布局，大面积落地窗引入自然光。'},
+      {id:2,title:'融创壹号院 · 220㎡大平层',style:'新中式',area:'220㎡',type:'四居室',img:'d4c8b8',desc:'新中式风格，融合传统元素与现代工艺，营造东方意境。'},
+      {id:3,title:'万科翡翠 · 168㎡洋房',style:'轻奢风',area:'168㎡',type:'三居室',img:'e8d0c0',desc:'轻奢风格，金属元素与石材搭配，精致而不张扬。'},
+    ]);
+    DB.set('team',[
+      {id:1,name:'张设计师',title:'总监 · 15年',tags:['现代简约','新中式','轻奢'],avatar:'#e8873a'},
+      {id:2,name:'李设计师',title:'首席 · 12年',tags:['北欧','奶油风','日式'],avatar:'#4a7a9a'},
+      {id:3,name:'王设计师',title:'高级 · 10年',tags:['美式','法式','轻奢'],avatar:'#6a8a5a'},
+      {id:4,name:'陈设计师',title:'资深 · 18年',tags:['别墅','大平层','旧改'],avatar:'#b08060'},
+    ]);
+    DB.set('messages',[]);
+    DB.set('stats',{totalGen:5023,satisfaction:98,avgTime:30,styles:8});
+    DB.set('initialized',true);
+  }
+}
+
+// ===== 登录 =====
+function doLogin(){
+  const pwd=document.getElementById('loginPass').value;
+  const saved=DB.get('password','admin123');
+  if(pwd===saved){
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('adminPage').style.display='block';
+    document.getElementById('loginTime').textContent=new Date().toLocaleString();
+    renderDashboard();
+  } else {
+    alert('密码错误！默认密码：admin123');
+  }
+}
+function doLogout(){
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('adminPage').style.display='none';
+  document.getElementById('loginPass').value='';
+}
+
+// ===== 侧边栏切换 =====
+document.querySelectorAll('#sidebar .item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('#sidebar .item').forEach(x=>x.classList.remove('active'));
+    item.classList.add('active');
+    const p=item.dataset.panel;
+    if(p==='dashboard')renderDashboard();
+    else if(p==='cases')renderCases();
+    else if(p==='team')renderTeam();
+    else if(p==='company')renderCompany();
+    else if(p==='ai')renderAIConfig();
+    else if(p==='messages')renderMessages();
+    else if(p==='password')renderPassword();
+  });
+});
+
+// ===== 仪表盘 =====
+function renderDashboard(){
+  const s=DB.get('stats',{totalGen:5023,satisfaction:98,avgTime:30,styles:8});
+  const msgs=DB.get('messages',[]);
+  const cases=DB.get('cases',[]);
+  const html=`
+    <div class="admin-panel active">
+      <h2>📊 概览仪表盘</h2>
+      <p class="desc">新达建耀网站数据总览</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px">
+        <div style="padding:20px;background:linear-gradient(135deg,#fff6ed,#feefe3);border-radius:12px"><div style="font-size:12px;color:#888">AI 生成效果图</div><div style="font-size:28px;font-weight:800;color:#e8873a">${s.totalGen}</div></div>
+        <div style="padding:20px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:12px"><div style="font-size:12px;color:#888">用户满意度</div><div style="font-size:28px;font-weight:800;color:#22c55e">${s.satisfaction}%</div></div>
+        <div style="padding:20px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:12px"><div style="font-size:12px;color:#888">平均生成(秒)</div><div style="font-size:28px;font-weight:800;color:#3b82f6">${s.avgTime}s</div></div>
+        <div style="padding:20px;background:linear-gradient(135deg,#faf5ff,#f3e8ff);border-radius:12px"><div style="font-size:12px;color:#888">装修风格数</div><div style="font-size:28px;font-weight:800;color:#a855f7">${s.styles}</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="padding:20px;background:#fff;border:1px solid #f0f0f0;border-radius:12px"><div style="font-size:13px;color:#888">📩 未读留言</div><div style="font-size:24px;font-weight:700;color:#333">${msgs.filter(m=>!m.read).length} 条</div></div>
+        <div style="padding:20px;background:#fff;border:1px solid #f0f0f0;border-radius:12px"><div style="font-size:13px;color:#888">🏠 案例总数</div><div style="font-size:24px;font-weight:700;color:#333">${cases.length} 个</div></div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:#fef8f2;border-radius:10px;border:1px solid #f5d6b8">
+        <p style="font-size:13px;color:#888">💡 提示：数据存储在浏览器 localStorage 中，清除浏览器缓存会丢失。如需持久化存储，建议对接后端数据库。</p>
+      </div>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+
+// ===== 案例管理 =====
+let caseFormMode='add',caseEditId=null;
+
+function renderCases(){
+  const cases=DB.get('cases',[]);
+  let rows=cases.map(c=>`
+    <tr>
+      <td><div style="width:30px;height:30px;border-radius:6px;background:#${c.img};display:inline-block;vertical-align:middle;margin-right:8px"></div>${c.title}</td>
+      <td>${c.style}</td>
+      <td>${c.area}</td>
+      <td>${c.type}</td>
+      <td><div class="actions"><button class="edit-btn" onclick="editCase(${c.id})">编辑</button><button class="del-btn" onclick="delCase(${c.id})">删除</button></div></td>
+    </tr>
+  `).join('');
+  const html=`
+    <div class="admin-panel active">
+      <h2>🏠 案例管理</h2>
+      <p class="desc">添加、编辑或删除装修案例</p>
+      <div class="toolbar"><button onclick="showCaseForm('add')">➕ 添加案例</button></div>
+      <div id="caseForm" style="display:none;margin-bottom:20px;padding:20px;background:#fafafa;border-radius:10px"></div>
+      <table class="admin-table"><thead><tr><th style="width:40%">案例名称</th><th>风格</th><th>面积</th><th>户型</th><th style="width:140px">操作</th></tr></thead><tbody>${rows||'<tr><td colspan="5"><div class="empty-state">暂无案例，点击上方添加</div></td></tr>'}</tbody></table>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+
+function showCaseForm(mode,id){
+  caseFormMode=mode;
+  const cases=DB.get('cases',[]);
+  const c=mode==='edit'?cases.find(x=>x.id===id):{title:'',style:'现代简约',area:'',type:'',img:'e8d5c4',desc:''};
+  caseEditId=id;
+  const html=`
+    <h3 style="font-size:15px;margin-bottom:12px;color:#e8873a">${mode==='add'?'添加':'编辑'}案例</h3>
+    <div class="form-grid">
+      <div class="full"><label>案例名称</label><input id="f_title" value="${c.title}"></div>
+      <div><label>风格</label><select id="f_style"><option${c.style==='现代简约'?' selected':''}>现代简约</option><option${c.style==='新中式'?' selected':''}>新中式</option><option${c.style==='轻奢风'?' selected':''}>轻奢风</option><option${c.style==='奶油风'?' selected':''}>奶油风</option><option${c.style==='北欧风'?' selected':''}>北欧风</option></select></div>
+      <div><label>面积</label><input id="f_area" value="${c.area}"></div>
+      <div><label>户型</label><input id="f_type" value="${c.type}"></div>
+      <div><label>背景色（hex）</label><input id="f_img" value="${c.img}"></div>
+      <div class="full"><label>描述</label><textarea id="f_desc">${c.desc||''}</textarea></div>
+    </div>
+    <div class="form-actions">
+      <button class="cancel-btn" onclick="document.getElementById('caseForm').style.display='none'">取消</button>
+      <button class="save-btn" onclick="saveCase()">${mode==='add'?'添加':'保存'}</button>
+    </div>
+  `;
+  document.getElementById('caseForm').innerHTML=html;
+  document.getElementById('caseForm').style.display='block';
+}
+
+function saveCase(){
+  const cases=DB.get('cases',[]);
+  const d={title:document.getElementById('f_title').value,style:document.getElementById('f_style').value,area:document.getElementById('f_area').value,type:document.getElementById('f_type').value,img:document.getElementById('f_img').value,desc:document.getElementById('f_desc').value};
+  if(!d.title||!d.area){alert('请填写完整信息');return}
+  if(caseFormMode==='add'){
+    d.id=Date.now();
+    cases.push(d);
+  } else {
+    const idx=cases.findIndex(x=>x.id===caseEditId);
+    if(idx>=0){d.id=caseEditId;cases[idx]=d}
+  }
+  DB.set('cases',cases);
+  document.getElementById('caseForm').style.display='none';
+  renderCases();
+}
+
+function editCase(id){
+  showCaseForm('edit',id);
+}
+function delCase(id){
+  if(!confirm('确定删除此案例？'))return;
+  const cases=DB.get('cases',[]).filter(x=>x.id!==id);
+  DB.set('cases',cases);
+  renderCases();
+}
+
+// ===== 团队管理 =====
+let teamFormMode='add',teamEditId=null;
+
+function renderTeam(){
+  const team=DB.get('team',[]);
+  let rows=team.map(m=>`
+    <tr>
+      <td><div style="width:30px;height:30px;border-radius:50%;background:${m.avatar};display:inline-block;vertical-align:middle;margin-right:8px"></div>${m.name}</td>
+      <td>${m.title}</td>
+      <td>${(m.tags||[]).join('、')}</td>
+      <td><div class="actions"><button class="edit-btn" onclick="editTeam(${m.id})">编辑</button><button class="del-btn" onclick="delTeam(${m.id})">删除</button></div></td>
+    </tr>
+  `).join('');
+  const html=`
+    <div class="admin-panel active">
+      <h2>👥 团队管理</h2>
+      <p class="desc">管理设计师团队信息</p>
+      <div class="toolbar"><button onclick="showTeamForm('add')">➕ 添加设计师</button></div>
+      <div id="teamForm" style="display:none;margin-bottom:20px;padding:20px;background:#fafafa;border-radius:10px"></div>
+      <table class="admin-table"><thead><tr><th>姓名</th><th>职称</th><th>风格标签</th><th style="width:120px">操作</th></tr></thead><tbody>${rows||'<tr><td colspan="4"><div class="empty-state">暂无设计师</div></td></tr>'}</tbody></table>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+
+function showTeamForm(mode,id){
+  teamFormMode=mode;
+  const team=DB.get('team',[]);
+  const m=mode==='edit'?team.find(x=>x.id===id):{name:'',title:'',tags:[],avatar:'#e8873a'};
+  teamEditId=id;
+  const html=`
+    <h3 style="font-size:15px;margin-bottom:12px;color:#e8873a">${mode==='add'?'添加':'编辑'}设计师</h3>
+    <div class="form-grid">
+      <div><label>姓名</label><input id="t_name" value="${m.name}"></div>
+      <div><label>职称</label><input id="t_title" value="${m.title}"></div>
+      <div><label>头像颜色</label><input id="t_avatar" value="${m.avatar}"></div>
+      <div class="full"><label>风格标签（逗号分隔）</label><input id="t_tags" value="${(m.tags||[]).join(',')}"></div>
+    </div>
+    <div class="form-actions">
+      <button class="cancel-btn" onclick="document.getElementById('teamForm').style.display='none'">取消</button>
+      <button class="save-btn" onclick="saveTeam()">${mode==='add'?'添加':'保存'}</button>
+    </div>
+  `;
+  document.getElementById('teamForm').innerHTML=html;
+  document.getElementById('teamForm').style.display='block';
+}
+
+function saveTeam(){
+  const team=DB.get('team',[]);
+  const d={name:document.getElementById('t_name').value,title:document.getElementById('t_title').value,avatar:document.getElementById('t_avatar').value,tags:document.getElementById('t_tags').value.split(',').map(s=>s.trim()).filter(Boolean)};
+  if(!d.name){alert('请输入姓名');return}
+  if(teamFormMode==='add'){d.id=Date.now();team.push(d)}
+  else{const idx=team.findIndex(x=>x.id===teamEditId);if(idx>=0){d.id=teamEditId;team[idx]=d}}
+  DB.set('team',team);
+  document.getElementById('teamForm').style.display='none';
+  renderTeam();
+}
+function editTeam(id){showTeamForm('edit',id)}
+function delTeam(id){
+  if(!confirm('确定删除？'))return;
+  DB.set('team',DB.get('team',[]).filter(x=>x.id!==id));
+  renderTeam();
+}
+
+// ===== 公司信息 =====
+function renderCompany(){
+  const c=DB.get('company',{});
+  const html=`
+    <div class="admin-panel active">
+      <h2>🏢 公司信息</h2>
+      <p class="desc">修改网站展示的公司基本信息</p>
+      <div class="form-grid">
+        <div class="full"><label>公司名称</label><input id="c_name" value="${c.name||''}"></div>
+        <div><label>联系电话</label><input id="c_phone" value="${c.phone||''}"></div>
+        <div><label>营业时间</label><input id="c_hours" value="${c.hours||''}"></div>
+        <div class="full"><label>公司地址</label><input id="c_addr" value="${c.address||''}"></div>
+        <div class="full"><label>品牌描述</label><textarea id="c_desc">${c.desc||''}</textarea></div>
+      </div>
+      <p style="font-size:12px;color:#aaa;margin-top:12px">💡 修改后保存即可生效。部署到服务器后需要同步更新主站 HTML 中的对应字段。</p>
+      <div class="form-actions"><button class="save-btn" onclick="saveCompany()">保存修改</button></div>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+function saveCompany(){
+  const d={name:document.getElementById('c_name').value,phone:document.getElementById('c_phone').value,hours:document.getElementById('c_hours').value,address:document.getElementById('c_addr').value,desc:document.getElementById('c_desc').value};
+  DB.set('company',d);
+  alert('✅ 公司信息已保存！如需线上生效，请同步更新网站 HTML 文件。');
+  renderCompany();
+}
+
+// ===== AI配置 =====
+function renderAIConfig(){
+  const a=DB.get('ai_config',{});
+  const html=`
+    <div class="admin-panel active">
+      <h2>🤖 AI 配置管理</h2>
+      <p class="desc">管理大模型、图片生成、COZE 等 API 配置</p>
+      <div class="form-grid">
+        <div><label>LLM API 地址</label><input id="a_llmUrl" value="${a.llmApiUrl||''}"></div>
+        <div><label>LLM 模型</label><input id="a_llmModel" value="${a.llmModel||''}"></div>
+        <div><label>图生图 API</label><input id="a_imgUrl" value="${a.imageGenApiUrl||''}"></div>
+        <div><label>图生图模型</label><input id="a_imgModel" value="${a.imageGenModel||''}"></div>
+        <div><label>COZE Bot ID</label><input id="a_cozeId" value="${a.cozeBotId||''}"></div>
+        <div><label>COZE 启用</label><select id="a_cozeEn"><option${a.cozeEnabled?' selected':''} value="true">是</option><option${!a.cozeEnabled?' selected':''} value="false">否</option></select></div>
+        <div class="full"><label>COZE API URL</label><input id="a_cozeUrl" value="${a.cozeApiUrl||''}"></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveAIConfig()">保存配置</button></div>
+      <div style="margin-top:16px;padding:16px;background:#fef8f2;border-radius:10px;border:1px solid #f5d6b8">
+        <p style="font-size:13px;color:#888">💡 提示：后台修改的配置仅保存在浏览器 localStorage 中。如需线上生效，请在网站 HTML 顶部的 AI_CONFIG 对象中同步修改。</p>
+      </div>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+function saveAIConfig(){
+  const d={llmApiUrl:document.getElementById('a_llmUrl').value,llmModel:document.getElementById('a_llmModel').value,imageGenApiUrl:document.getElementById('a_imgUrl').value,imageGenModel:document.getElementById('a_imgModel').value,cozeBotId:document.getElementById('a_cozeId').value,cozeEnabled:document.getElementById('a_cozeEn').value==='true',cozeApiUrl:document.getElementById('a_cozeUrl').value};
+  DB.set('ai_config',d);
+  alert('✅ AI 配置已保存！如需线上生效，请同步修改 HTML 中的 AI_CONFIG。');
+}
+
+// ===== 留言管理 =====
+function renderMessages(){
+  const msgs=DB.get('messages',[]);
+  let rows=msgs.map((m,i)=>`
+    <tr style="${!m.read?'font-weight:600':''}">
+      <td>${m.name||'匿名'}</td>
+      <td>${m.phone||'-'}</td>
+      <td>${m.area||'-'}㎡</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.msg||'-'}</td>
+      <td style="font-size:11px;color:#aaa">${m.time||''}</td>
+      <td><div class="actions"><button class="edit-btn" onclick="markRead(${i})">${m.read?'已读':'标为已读'}</button><button class="del-btn" onclick="delMsg(${i})">删除</button></div></td>
+    </tr>
+  `).join('');
+  const unread=msgs.filter(m=>!m.read).length;
+  const html=`
+    <div class="admin-panel active">
+      <h2>📩 留言管理</h2>
+      <p class="desc">客户提交的咨询信息（<strong style="color:#e8873a">${unread} 条未读</strong>）</p>
+      <div class="toolbar"><button class="btn-secondary" onclick="exportMsgs()">📥 导出 CSV</button></div>
+      <table class="admin-table"><thead><tr><th>称呼</th><th>电话</th><th>面积</th><th>留言</th><th>时间</th><th style="width:120px">操作</th></tr></thead><tbody>${rows||'<tr><td colspan="6"><div class="empty-state">暂无留言</div></td></tr>'}</tbody></table>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+
+function markRead(i){
+  const msgs=DB.get('messages',[]);
+  if(msgs[i]){msgs[i].read=true;DB.set('messages',msgs);renderMessages()}
+}
+function delMsg(i){
+  let msgs=DB.get('messages',[]);
+  msgs.splice(i,1);DB.set('messages',msgs);renderMessages();
+}
+function exportMsgs(){
+  const msgs=DB.get('messages',[]);
+  let csv='称呼,电话,面积,留言,时间\n';
+  msgs.forEach(m=>{csv+=`${m.name||''},${m.phone||''},${m.area||''},${(m.msg||'').replace(/,/g,'，')},${m.time||''}\n`});
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='留言导出.csv';a.click();
+  alert('✅ 已导出 CSV 文件');
+}
+
+// ===== 修改密码 =====
+function renderPassword(){
+  const html=`
+    <div class="admin-panel active">
+      <h2>🔐 修改密码</h2>
+      <p class="desc">修改后台管理登录密码</p>
+      <div style="max-width:400px">
+        <div style="margin-bottom:14px"><label style="font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:4px">当前密码</label><input type="password" id="oldPwd" style="width:100%;padding:10px 12px;border:2px solid #eee;border-radius:8px;font-size:13px;outline:none"></div>
+        <div style="margin-bottom:14px"><label style="font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:4px">新密码</label><input type="password" id="newPwd" style="width:100%;padding:10px 12px;border:2px solid #eee;border-radius:8px;font-size:13px;outline:none"></div>
+        <div style="margin-bottom:14px"><label style="font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:4px">确认新密码</label><input type="password" id="cfmPwd" style="width:100%;padding:10px 12px;border:2px solid #eee;border-radius:8px;font-size:13px;outline:none"></div>
+        <div class="form-actions" style="justify-content:flex-start;padding:0"><button class="save-btn" onclick="changePwd()">修改密码</button></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('adminMain').innerHTML=html;
+}
+function changePwd(){
+  const old=document.getElementById('oldPwd').value,new1=document.getElementById('newPwd').value,cfm=document.getElementById('cfmPwd').value;
+  if(old!==DB.get('password','admin123')){alert('当前密码错误');return}
+  if(new1.length<6){alert('新密码至少6位');return}
+  if(new1!==cfm){alert('两次密码不一致');return}
+  DB.set('password',new1);
+  alert('✅ 密码修改成功！');
+  document.getElementById('oldPwd').value='';document.getElementById('newPwd').value='';document.getElementById('cfmPwd').value='';
+}
+
+// ===== 初始化 =====
+initData();
+</script>
+</body>
+</html>

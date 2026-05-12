@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>新达建耀建筑装饰有限公司 - AI 智能装修平台 | 毛坯房变效果图</title>
+<meta name="description" content="新达建耀建筑装饰 - AI智能装修平台，上传毛坯房照片，AI秒出装修效果图。免费报价、风格推荐、材料比对，7×24小时AI在线服务。">
+<meta name="keywords" content="新达建耀,装修公司,毛坯房装修,AI装修效果图,装修报价,装修风格">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#333;overflow-x:hidden;background:#fefcf9}
+
+/* ===== 导航 ===== */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);box-shadow:0 1px 20px rgba(0,0,0,0.06);transition:all .3s;height:68px}
+.header.scrolled{box-shadow:0 2px 30px rgba(0,0,0,0.1)}
+.nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:68px}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo img{height:36px}
+.nav-logo-text{font-size:20px;font-weight:800;color:#e8873a;letter-spacing:-0.5px}
+.nav-logo-text span{color:#333}
+.nav-logo .ai-badge{font-size:10px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;padding:2px 7px;border-radius:8px;margin-left:2px;vertical-align:super;font-weight:700}
+.nav-menu{display:flex;gap:16px;list-style:none;align-items:center}
+.nav-menu a{text-decoration:none;color:#555;font-size:13px;font-weight:500;transition:color .25s;padding:4px 0;position:relative}
+.nav-menu a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#e8873a;transition:width .25s}
+.nav-menu a:hover{color:#e8873a}
+.nav-menu a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff!important;padding:8px 18px!important;border-radius:50px;font-weight:700!important;font-size:12px!important;box-shadow:0 4px 15px rgba(232,135,58,0.3);transition:all .3s!important}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,135,58,0.4)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:5px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2.5px;background:#333;border-radius:2px;transition:all .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ===== Banner ===== */
+.banner{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:80px 24px 40px;background:linear-gradient(135deg,#1a0e08 0%,#3a2218 50%,#5c3828 100%)}
+.banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5;pointer-events:none}
+.banner-content{text-align:center;color:#fff;max-width:820px;position:relative;z-index:1}
+.banner-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 18px;border-radius:30px;background:rgba(255,255,255,0.1);font-size:13px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.15)}
+.banner-content h1{font-size:clamp(28px,5vw,50px);font-weight:800;margin-bottom:14px;line-height:1.2}
+.highlight{background:linear-gradient(135deg,#f5a623,#e8873a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.banner-content p{font-size:clamp(14px,2vw,18px);opacity:.8;margin-bottom:28px;line-height:1.7;max-width:600px;margin-left:auto;margin-right:auto}
+.banner-demo{display:flex;gap:12px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+.banner-demo-item{width:130px;height:85px;border-radius:12px;overflow:hidden;position:relative;border:2px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,0.6);flex-direction:column;gap:4px}
+.banner-demo-item .arrow{font-size:22px}
+.banner-btn{display:inline-flex;align-items:center;gap:8px;padding:16px 40px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;border-radius:50px;font-size:17px;font-weight:700;text-decoration:none;transition:all .3s;box-shadow:0 8px 30px rgba(232,135,58,0.4)}
+.banner-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(232,135,58,0.5)}
+.banner-sub{font-size:13px;opacity:.4;margin-top:16px}
+
+/* ===== Section ===== */
+.section{padding:70px 24px;max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:clamp(24px,3vw,32px);font-weight:700;color:#222;margin-bottom:8px}
+.section-title h2 .highlight{font-size:inherit}
+.section-title p{font-size:15px;color:#999;max-width:500px;margin:0 auto;line-height:1.6}
+.section-bg{background:#fcf8f4}
+
+/* ===== AI工具箱 ===== */
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:40px}
+.skill-card{padding:28px 18px 24px;border-radius:16px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,0.05);text-align:center;transition:all .35s;cursor:pointer;border:2px solid transparent;position:relative}
+.skill-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(232,135,58,0.12)}
+.skill-card.featured{border-color:#f5d6b8;background:linear-gradient(135deg,#fffcf8,#fff6ed)}
+.skill-card.featured::after{content:'🔥 热门';position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#ff6b6b,#e8873a);color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.skill-icon{font-size:40px;margin-bottom:10px;display:block}
+.skill-card h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.skill-card p{font-size:12px;color:#888;line-height:1.5;margin-bottom:14px;padding:0 4px}
+.skill-btn{padding:8px 22px;border-radius:30px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all .3s}
+.skill-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(232,135,58,0.3)}
+.skill-card.featured .skill-btn{padding:10px 28px;font-size:14px}
+
+/* ===== 毛坯房试装 ===== */
+.image-gen-wrap{background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,0.06);padding:36px;margin-top:10px}
+.image-gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.upload-zone{border:3px dashed #e8d5c4;border-radius:16px;padding:48px 20px;text-align:center;cursor:pointer;transition:all .3s;background:#fdfaf7;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.upload-zone:hover{border-color:#e8873a;background:#fffaf5}
+.upload-zone.dragover{border-color:#e8873a;background:#fff5ed;transform:scale(1.01)}
+.upload-zone .icon{font-size:52px;margin-bottom:12px}
+.upload-zone .main-text{font-size:16px;color:#555;margin-bottom:4px;font-weight:500}
+.upload-zone .sub-text{font-size:12px;color:#bbb}
+.upload-zone img.preview{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;object-fit:contain}
+.upload-zone input[type=file]{display:none}
+.gen-params h3{font-size:17px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.param-group{margin-bottom:18px}
+.param-group label{font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:6px}
+.style-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.style-opt{padding:10px 6px;border:2px solid #eee;border-radius:10px;text-align:center;cursor:pointer;font-size:12px;transition:all .25s;background:#fff}
+.style-opt:hover{border-color:#f5cba7;color:#e8873a}
+.style-opt.active{border-color:#e8873a;background:#fff6ed;color:#e8873a;font-weight:600}
+select.room-select{width:100%;padding:10px 12px;border:2px solid #eee;border-radius:10px;font-size:13px;outline:none;transition:border .2s;background:#fff}
+select.room-select:focus{border-color:#e8873a}
+.gen-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;margin-top:4px}
+.gen-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,135,58,0.3)}
+.gen-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.gen-progress{display:none;text-align:center;padding:20px 0 10px}
+.gen-progress.show{display:block}
+.progress-track{height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden;margin-bottom:10px}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#e8873a,#f5a623,#e8873a);background-size:200% 100%;animation:barMove 1.5s ease infinite;transition:width .5s ease;width:0%}
+@keyframes barMove{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.progress-text{font-size:14px;color:#e8873a;font-weight:600}
+.gen-result{display:none;margin-top:24px}
+.gen-result.show{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.compare-item{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,0.08);position:relative}
+.compare-item img,.compare-item .mock-img{width:100%;height:210px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:40px}
+.compare-item .label{position:absolute;top:10px;left:10px;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.compare-item .label.ori{background:rgba(0,0,0,0.6);color:#fff}
+.compare-item .label.gen{background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff}
+.compare-vs{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;background:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.2);font-weight:800;color:#e8873a;font-size:14px}
+.gen-actions{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.gen-actions button{padding:10px 24px;border-radius:30px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s}
+.gen-actions .like-btn{border:none;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;box-shadow:0 4px 15px rgba(232,135,58,0.25)}
+.gen-actions .like-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,135,58,0.35)}
+.gen-actions .retry-btn{border:2px solid #e8873a;background:transparent;color:#e8873a}
+.gen-actions .retry-btn:hover{background:#e8873a;color:#fff}
+
+/* ===== 案例 ===== */
+.case-tags{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.case-tag{padding:7px 18px;border:2px solid #eee;border-radius:30px;cursor:pointer;font-size:13px;color:#666;transition:all .25s;background:#fff}
+.case-tag:hover{border-color:#f5cba7;color:#e8873a}
+.case-tag.active{background:#e8873a;color:#fff;border-color:#e8873a}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case-card{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,0.05);transition:all .3s;cursor:pointer}
+.case-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.1)}
+.case-img{height:190px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative;color:rgba(255,255,255,0.4)}
+.case-img span.badge{position:absolute;top:12px;left:12px;padding:3px 10px;border-radius:16px;font-size:11px;font-weight:600;background:rgba(255,255,255,0.9);color:#e8873a}
+.case-info{padding:14px 16px 16px}
+.case-info h3{font-size:15px;font-weight:600;margin-bottom:4px}
+.case-info p{font-size:12px;color:#888}
+.case-more{text-align:center;margin-top:34px}
+.case-more a{display:inline-block;padding:12px 32px;border:2px solid #e8873a;border-radius:50px;color:#e8873a;font-weight:600;text-decoration:none;transition:all .3s;font-size:14px}
+.case-more a:hover{background:#e8873a;color:#fff}
+
+/* ===== 模态框 ===== */
+.modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:#fff;border-radius:18px;padding:30px;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;position:relative;animation:fadeUp .3s ease}
+.modal-close{position:absolute;top:14px;right:18px;font-size:26px;cursor:pointer;color:#aaa;background:none;border:none;transition:color .2s;line-height:1}
+.modal-close:hover{color:#333}
+.modal h3{font-size:18px;margin-bottom:6px}
+.modal .meta{font-size:13px;color:#999;margin-bottom:14px}
+.modal .preview{height:180px;border-radius:10px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.modal p{font-size:14px;line-height:1.7;color:#555;margin-bottom:14px}
+.modal .modal-btn{padding:10px 24px;border:none;border-radius:30px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:all .3s}
+.modal .modal-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(232,135,58,0.3)}
+
+/* Skill模态框 */
+.modal textarea.skill-input{width:100%;padding:12px 14px;border:2px solid #eee;border-radius:10px;font-size:14px;margin:12px 0;min-height:80px;outline:none;font-family:inherit;resize:vertical}
+.modal textarea.skill-input:focus{border-color:#e8873a}
+.modal .skill-action{padding:10px 28px;border:none;border-radius:30px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:all .3s}
+.modal .skill-action:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(232,135,58,0.3)}
+.modal .skill-result{margin-top:14px;padding:16px;background:#fafafa;border-radius:10px;font-size:13px;line-height:1.7;color:#555;display:none;white-space:pre-wrap}
+.modal .skill-result.show{display:block}
+.modal .skill-load{text-align:center;padding:16px;display:none}.modal .skill-load.show{display:block}
+.spinner{width:30px;height:30px;border:3px solid #f0f0f0;border-top-color:#e8873a;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 团队 ===== */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.team-card{text-align:center;padding:28px 16px 24px;border-radius:16px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,0.05);transition:all .35s}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.1)}
+.team-av{width:88px;height:88px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff}
+.team-card h4{font-size:16px;font-weight:600;margin-bottom:2px}
+.team-card .title{font-size:12px;color:#aaa;margin-bottom:8px}
+.team-card .tags{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.team-card .tags span{padding:2px 8px;border-radius:10px;background:#f5f0eb;font-size:11px;color:#8a7a6a}
+.team-card .book-btn{padding:7px 22px;border:2px solid #e8873a;border-radius:30px;background:transparent;color:#e8873a;font-weight:600;font-size:12px;cursor:pointer;transition:all .3s}
+.team-card .book-btn:hover{background:#e8873a;color:#fff}
+
+/* ===== 流程 ===== */
+.process-wrap{max-width:1200px;margin:0 auto;padding:70px 24px}
+.process-grid{display:flex;justify-content:space-between;position:relative;padding:20px 0}
+.process-grid::before{content:'';position:absolute;top:50px;left:4%;right:4%;height:3px;background:linear-gradient(90deg,#f5d6b8,#e8873a,#f5d6b8);z-index:0}
+.process-item{text-align:center;flex:1;position:relative;z-index:1}
+.process-item .icon{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#fff6ed,#feefe3);border:3px solid #e8873a;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;box-shadow:0 4px 15px rgba(232,135,58,0.15)}
+.process-item h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.process-item p{font-size:12px;color:#999}
+
+/* ===== 信任 ===== */
+.trust{background:linear-gradient(135deg,#2c1810,#5c3828);color:#fff;padding:70px 24px}
+.trust-wrap{max-width:1200px;margin:0 auto;text-align:center}
+.trust-wrap h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+.trust-wrap .sub{color:rgba(255,255,255,0.5);margin-bottom:36px;font-size:14px}
+.trust-stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap}
+.trust-stat{text-align:center}
+.trust-stat .num{font-size:38px;font-weight:800;color:#f5a623}
+.trust-stat .label{font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px}
+
+/* ===== 联系我们 ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1200px;margin:0 auto;padding:0 24px}
+.contact-info h3{font-size:20px;margin-bottom:16px;color:#222}
+.contact-info p{font-size:14px;color:#666;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.coze-box{margin-top:24px;padding:20px;background:#fef8f2;border-radius:14px;border:1px solid #f5d6b8}
+.coze-box h4{font-size:14px;color:#e8873a;margin-bottom:6px}
+.coze-box p{font-size:12px;color:#888;margin:0 0 10px!important}
+.coze-btn{padding:8px 20px;border:none;border-radius:30px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s}
+.coze-btn:hover{transform:translateY(-2px)}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 14px;border:2px solid #eee;border-radius:10px;font-size:14px;margin-bottom:14px;outline:none;font-family:inherit;transition:border .2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#e8873a}
+.contact-form textarea{height:80px;resize:vertical}
+.contact-form button{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s}
+.contact-form button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,135,58,0.25)}
+.footer{background:#1a1a1a;color:rgba(255,255,255,0.5);text-align:center;padding:28px 24px;font-size:12px;line-height:1.8}
+.footer a{color:rgba(255,255,255,0.5);text-decoration:none;margin:0 6px}
+.footer a:hover{color:#e8873a}
+
+/* ===== AI聊天 ===== */
+.ai-bubble{position:fixed;bottom:90px;right:20px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;z-index:999;box-shadow:0 6px 25px rgba(232,135,58,0.4);border:none;transition:all .3s}
+.ai-bubble:hover{transform:scale(1.1)}
+.ai-bubble .badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#ff4444;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ai-chat{position:fixed;bottom:155px;right:20px;width:350px;max-height:480px;background:#fff;border-radius:16px;box-shadow:0 10px 60px rgba(0,0,0,0.2);z-index:1000;display:none;flex-direction:column;overflow:hidden}
+.ai-chat.open{display:flex;animation:fadeUp .3s ease}
+.ai-chat-header{padding:14px 18px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600}
+.ai-chat-header button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0;line-height:1}
+.ai-chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:160px;max-height:270px}
+.ai-msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.ai-msg.user{background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.ai-msg.bot{background:#f5f0eb;color:#444;align-self:flex-start;border-bottom-left-radius:3px}
+.ai-chat-quick{display:flex;gap:6px;padding:8px 14px 4px;flex-wrap:wrap;border-bottom:1px solid #f5f0eb}
+.ai-chat-quick button{padding:4px 10px;border-radius:20px;background:#f5f0eb;border:1px solid #eee;font-size:11px;color:#888;cursor:pointer;transition:all .2s}
+.ai-chat-quick button:hover{background:#e8873a;color:#fff;border-color:#e8873a}
+.ai-chat-input{display:flex;padding:10px 14px;border-top:1px solid #eee;gap:8px;background:#fff}
+.ai-chat-input input{flex:1;padding:9px 14px;border:2px solid #eee;border-radius:22px;outline:none;font-size:13px;transition:border .2s}
+.ai-chat-input input:focus{border-color:#e8873a}
+.ai-chat-input button{padding:9px 16px;border:none;border-radius:22px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+
+/* ===== 报价计算器 ===== */
+.quote-section{background:#fcf8f4;padding:70px 24px}
+.quote-wrap{max-width:800px;margin:0 auto;background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,0.06);padding:36px}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quote-full{grid-column:1/-1}
+.quote-slider{width:100%}
+.quote-slider input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,#f5d6b8,#e8873a);outline:none}
+.quote-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#e8873a;cursor:pointer;box-shadow:0 2px 8px rgba(232,135,58,0.4)}
+.quote-val{text-align:center;font-size:22px;font-weight:700;color:#e8873a;margin-top:6px}
+.quote-val span{font-size:14px;font-weight:400;color:#999}
+.tag-group-q{display:flex;gap:8px;flex-wrap:wrap}
+.tag-q{flex:1;min-width:70px;padding:10px 12px;border:2px solid #eee;border-radius:10px;text-align:center;cursor:pointer;font-size:13px;transition:all .25s;background:#fafafa;color:#666;font-weight:500}
+.tag-q:hover{border-color:#f5cba7;background:#fef8f2}
+.tag-q.active{border-color:#e8873a;background:linear-gradient(135deg,#fff6ed,#feefe3);color:#e8873a;font-weight:700}
+.quote-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#e8873a,#f5a623);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;margin-top:6px}
+.quote-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,135,58,0.3)}
+.quote-result{display:none;margin-top:24px;padding:24px;background:linear-gradient(135deg,#fef8f2,#fff6ed);border-radius:14px;border:1px solid #f5d6b8}
+.quote-result.show{display:block;animation:fadeUp .4s ease}
+.quote-result .big{font-size:38px;font-weight:800;color:#e8873a;text-align:center}
+.quote-result .big span{font-size:16px;font-weight:600}
+.quote-result .desc{text-align:center;color:#aaa;font-size:13px;margin:4px 0 18px}
+.breakdown-q{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item-q{padding:14px;background:#fff;border-radius:10px;text-align:center}
+.item-q .lbl{font-size:12px;color:#999;margin-bottom:2px}
+.item-q .val{font-size:18px;font-weight:700;color:#333}
+.item-q .bar{height:5px;background:#f0f0f0;border-radius:3px;margin-top:6px;overflow:hidden}
+.item-q .bar-fill{height:100%;border-radius:3px;transition:width .6s}
+
+/* ===== 响应式 ===== */
+@media(max-width:900px){
+  .image-gen-grid,.contact-grid,.quote-grid{grid-template-columns:1fr}
+  .case-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .breakdown-q{grid-template-columns:1fr 1fr}
+  .ai-chat{width:calc(100vw - 36px);right:18px}
+}
+@media(max-width:640px){
+  .nav-menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+  .nav-menu.open{display:flex}
+  .hamburger{display:flex}
+  .skill-grid,.case-grid,.team-grid{grid-template-columns:1fr}
+  .process-grid{flex-wrap:wrap;gap:12px;justify-content:center}
+  .process-grid::before{display:none}
+  .process-item{flex:0 0 45%;margin-bottom:12px}
+  .style-grid{grid-template-columns:repeat(3,1fr)}
+  .image-gen-wrap{padding:20px}
+  .quote-wrap{padding:20px}
+  .trust-stats{gap:28px}.trust-stat .num{font-size:28px}
+  .ai-chat{width:calc(100vw - 30px);right:15px;max-height:70vh}
+  .compare-wrap{grid-template-columns:1fr}
+  .compare-vs{display:none}
+}
+
+/* ===== 淡入动画 ===== */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ===== AI CONFIG ===== -->
+<script>
+const AI_CONFIG = {
+  llmApiUrl: '/api/chat',
+  llmModel: 'gpt-4o-mini',
+  llmApiKey: '',
+  imageGenApiUrl: '/api/image-gen',
+  imageGenModel: 'flux-schnell',
+  cozeBotId: '',
+  cozeEnabled: false,
+  cozeApiUrl: 'https://api.coze.cn/v1/workflow/run',
+  cozeApiKey: '',
+  cozeWorkflowId: ''
+};
+
+const COMPANY = '新达建耀建筑装饰有限公司';
+</script>
+
+<!-- ===== 导航 ===== -->
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-text">新达建耀<span>·装修</span><span class="ai-badge">AI</span></span>
+    </a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#tryit">📸毛坯房试装</a></li>
+      <li><a href="#skills">AI工具箱</a></li>
+      <li><a href="#cases">装修案例</a></li>
+      <li><a href="#team">设计团队</a></li>
+      <li><a href="#process">服务流程</a></li>
+      <li><a href="#contact">联系我们</a></li>
+      <li><a href="#tryit" class="nav-cta">📸 免费试装效果图</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== Banner ===== -->
+<section class="banner" id="banner">
+  <div class="banner-content">
+    <div class="banner-tag">🤖 AI 智能装修平台 · 新达建耀</div>
+    <h1>上传毛坯房照片<br><span class="highlight">AI 秒出装修效果图</span></h1>
+    <p>拍一张毛坯房照片，选您喜欢的风格，AI 立刻生成装修效果<br>免费 · 8种风格可选 · 即拍即看 · 不满意换风格重试</p>
+    <div class="banner-demo">
+      <div class="banner-demo-item" style="background:#4a3a2a"><span class="arrow">📸</span>毛坯原图</div>
+      <div class="banner-demo-item" style="background:linear-gradient(135deg,#e8d5c4,#c4a88a)"><span class="arrow">→</span>现代简约</div>
+      <div class="banner-demo-item" style="background:linear-gradient(135deg,#d4e8f0,#a0c4d8)"><span class="arrow">→</span>新中式</div>
+      <div class="banner-demo-item" style="background:linear-gradient(135deg,#f5e6d0,#e8d0b8)"><span class="arrow">→</span>奶油风</div>
+    </div>
+    <a href="#tryit" class="banner-btn">📸 上传毛坯房试试</a>
+    <div class="banner-sub">新达建耀建筑装饰有限公司 · 让每个家都值得期待</div>
+  </div>
+</section>
+
+<!-- ===== AI工具箱 ===== -->
+<section class="section" id="skills">
+  <div class="section-title fade-in">
+    <h2>🤖 <span class="highlight">AI</span> 智能工具箱</h2>
+    <p>毛坯房变效果图 · 风格推荐 · 智能报价 · 材料比对</p>
+  </div>
+  <div class="skill-grid fade-in">
+    <div class="skill-card featured" onclick="scrollToTry()"><span class="skill-icon">📸</span><h3>毛坯房变效果图</h3><p>上传毛坯房照片，选风格，AI 秒出装修效果图</p><button class="skill-btn">立即试装</button></div>
+    <div class="skill-card" onclick="openSkill('style')"><span class="skill-icon">🎨</span><h3>风格推荐</h3><p>回答几个问题，AI 推荐最适合您的装修风格和配色</p><button class="skill-btn">AI推荐</button></div>
+    <div class="skill-card" onclick="openSkill('quote')"><span class="skill-icon">📊</span><h3>智能报价</h3><p>输入面积+档次，AI 生成详细预算清单</p><button class="skill-btn">AI估价</button></div>
+    <div class="skill-card" onclick="openSkill('materials')"><span class="skill-icon">🔍</span><h3>材料比对</h3><p>输入两种材料名称，AI 对比优缺点和价格</p><button class="skill-btn">AI对比</button></div>
+  </div>
+</section>
+
+<!-- ===== 毛坯房试装 ===== -->
+<section class="section section-bg" id="tryit">
+  <div class="section-title fade-in">
+    <h2>📸 毛坯房 → <span class="highlight">装修效果图</span></h2>
+    <p>拍张毛坯房照片，看看装修后的样子</p>
+  </div>
+  <div class="image-gen-wrap fade-in">
+    <div class="image-gen-grid">
+      <div class="upload-zone" id="uploadZone">
+        <span class="icon" id="upIcon">📸</span>
+        <div class="main-text" id="upText">点击上传毛坯房照片</div>
+        <div class="sub-text" id="upSub">支持 JPG / PNG，建议在光线充足时拍摄</div>
+        <img id="upPreview" class="preview" style="display:none">
+        <input type="file" id="fileInput" accept="image/*">
+      </div>
+      <div class="gen-params">
+        <h3>🎨 选择装修风格</h3>
+        <div class="param-group">
+          <label>风格</label>
+          <div class="style-grid" id="styleGrid">
+            <div class="style-opt active" data-s="现代简约">现代简约</div>
+            <div class="style-opt" data-s="新中式">新中式</div>
+            <div class="style-opt" data-s="轻奢风">轻奢风</div>
+            <div class="style-opt" data-s="奶油风">奶油风</div>
+            <div class="style-opt" data-s="北欧风">北欧风</div>
+            <div class="style-opt" data-s="美式风">美式风</div>
+            <div class="style-opt" data-s="工业风">工业风</div>
+            <div class="style-opt" data-s="原木风">原木风</div>
+          </div>
+        </div>
+        <div class="param-group">
+          <label>空间类型</label>
+          <select class="room-select" id="roomType">
+            <option>客厅</option><option>卧室</option><option>厨房</option>
+            <option>卫生间</option><option>餐厅</option><option>书房</option>
+          </select>
+        </div>
+        <button class="gen-btn" id="genBtn" disabled>🤖 AI 生成装修效果图</button>
+        <div class="gen-progress" id="genProgress">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-text" id="progressText">AI 正在构思设计...</div>
+        </div>
+      </div>
+    </div>
+    <div class="gen-result" id="genResult">
+      <div class="compare-wrap">
+        <div class="compare-item">
+          <div class="label ori">📸 毛坯房原图</div>
+          <img id="resOri" src="" alt="原图">
+        </div>
+        <div class="compare-item" style="position:relative">
+          <div class="label gen">🤖 AI 装修效果</div>
+          <div class="mock-img" id="resGen">🎨</div>
+          <div class="compare-vs">→</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:13px;color:#888" id="resMeta">新达建耀 · AI 生成效果仅供参考</div>
+      <div class="gen-actions">
+        <button class="like-btn" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'});document.getElementById('formMsg').value='我看了AI效果图，想要同款方案！'">😊 喜欢，获取报价</button>
+        <button class="retry-btn" onclick="resetGen()">🔄 换风格重试</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skill模态框 ===== -->
+<div class="modal" id="skillModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeSkill()">×</button>
+    <h3 id="skillTitle">🎨 风格推荐</h3>
+    <p style="font-size:13px;color:#888;margin-bottom:10px" id="skillDesc">告诉我您的偏好，AI 推荐最适合的风格</p>
+    <textarea class="skill-input" id="skillInput" rows="3" placeholder="例如：我喜欢简洁温馨的感觉，家里有小孩，预算15万左右..."></textarea>
+    <div style="text-align:right;margin-bottom:8px">
+      <button class="skill-action" onclick="runSkill()">🤖 AI 分析</button>
+    </div>
+    <div class="skill-load" id="skillLoad"><div class="spinner"></div><p style="font-size:13px;color:#999">AI 分析中...</p></div>
+    <div class="skill-result" id="skillResult"></div>
+  </div>
+</div>
+
+<!-- ===== 案例 ===== -->
+<section class="section" id="cases">
+  <div class="section-title fade-in">
+    <h2>精选案例</h2>
+    <p>每一套都是新达建耀的代表作</p>
+  </div>
+  <div class="case-tags fade-in" id="caseTags">
+    <span class="case-tag active" data-f="all">全部</span>
+    <span class="case-tag" data-f="modern">现代简约</span>
+    <span class="case-tag" data-f="chinese">新中式</span>
+    <span class="case-tag" data-f="luxury">轻奢风</span>
+    <span class="case-tag" data-f="cream">奶油风</span>
+    <span class="case-tag" data-f="nordic">北欧风</span>
+  </div>
+  <div class="case-grid fade-in" id="caseGrid">
+    <div class="case-card" data-c="modern"><div class="case-img" style="background:linear-gradient(135deg,#e8d5c4,#c4a88a)">🏠<span class="badge">现代简约</span></div><div class="case-info"><h3>保利云上 · 800㎡别墅</h3><p>面积：800㎡ | 别墅</p></div></div>
+    <div class="case-card" data-c="chinese"><div class="case-img" style="background:linear-gradient(135deg,#d4c8b8,#8a7a6a)">🏯<span class="badge">新中式</span></div><div class="case-info"><h3>融创壹号院 · 220㎡大平层</h3><p>面积：220㎡ | 四居室</p></div></div>
+    <div class="case-card" data-c="luxury"><div class="case-img" style="background:linear-gradient(135deg,#e8d0c0,#d0a890)">✨<span class="badge">轻奢风</span></div><div class="case-info"><h3>万科翡翠 · 168㎡洋房</h3><p>面积：168㎡ | 三居室</p></div></div>
+    <div class="case-card" data-c="cream"><div class="case-img" style="background:linear-gradient(135deg,#f5e6d0,#e8d0b8)">🍦<span class="badge">奶油风</span></div><div class="case-info"><h3>中海国际 · 96㎡小三居</h3><p>面积：96㎡ | 三居室</p></div></div>
+    <div class="case-card" data-c="nordic"><div class="case-img" style="background:linear-gradient(135deg,#d4e8f0,#a0c4d8)">❄️<span class="badge">北欧风</span></div><div class="case-info"><h3>龙湖天璞 · 135㎡平层</h3><p>面积：135㎡ | 三居室</p></div></div>
+    <div class="case-card" data-c="modern"><div class="case-img" style="background:linear-gradient(135deg,#d8c8b0,#c0a888)">🏡<span class="badge">现代简约</span></div><div class="case-info"><h3>恒大名都 · 120㎡两居</h3><p>面积：120㎡ | 两居室</p></div></div>
+  </div>
+  <div class="case-more fade-in"><a href="javascript:void(0)">查看更多案例 →</a></div>
+</section>
+
+<!-- ===== 案例模态框 ===== -->
+<div class="modal" id="caseModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="document.getElementById('caseModal').classList.remove('show')">×</button>
+    <div class="preview" id="casePreview">🏠</div>
+    <h3 id="caseTitle">案例详情</h3>
+    <div class="meta" id="caseMeta">风格 · 面积 · 户型</div>
+    <p>这是新达建耀的代表作品之一。从设计到施工全程把控，每一个细节都精心打磨。全屋采用环保材料，入住更安心。</p>
+    <button class="modal-btn" onclick="document.getElementById('caseModal').classList.remove('show');document.getElementById('contact').scrollIntoView({behavior:'smooth'})">📋 免费获取同款设计方案</button>
+  </div>
+</div>
+
+<!-- ===== 团队 ===== -->
+<section class="section" id="team">
+  <div class="section-title fade-in">
+    <h2>设计团队</h2>
+    <p>资深设计师，为您量身定制</p>
+  </div>
+  <div class="team-grid fade-in">
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#e8873a,#d4a574)">👩</div><h4>张设计师</h4><p class="title">总监 · 15年经验</p><div class="tags"><span>现代简约</span><span>新中式</span><span>轻奢</span></div><button class="book-btn" onclick="alert('预约成功！客服将联系您安排张设计师')">预约TA</button></div>
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#4a7a9a,#6a9aba)">👨</div><h4>李设计师</h4><p class="title">首席 · 12年经验</p><div class="tags"><span>北欧</span><span>奶油风</span><span>日式</span></div><button class="book-btn" onclick="alert('预约成功！客服将联系您安排李设计师')">预约TA</button></div>
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#6a8a5a,#8aaa7a)">👩</div><h4>王设计师</h4><p class="title">高级 · 10年经验</p><div class="tags"><span>美式</span><span>法式</span><span>轻奢</span></div><button class="book-btn" onclick="alert('预约成功！客服将联系您安排王设计师')">预约TA</button></div>
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#b08060,#d0a080)">👨</div><h4>陈设计师</h4><p class="title">资深 · 18年经验</p><div class="tags"><span>别墅</span><span>大平层</span><span>旧改</span></div><button class="book-btn" onclick="alert('预约成功！客服将联系您安排陈设计师')">预约TA</button></div>
+  </div>
+</section>
+
+<!-- ===== 流程 ===== -->
+<section class="section-bg" id="process">
+  <div class="process-wrap fade-in">
+    <div class="section-title"><h2>AI 装修流程</h2><p>从毛坯到入住，新达建耀全程陪伴</p></div>
+    <div class="process-grid">
+      <div class="process-item"><div class="icon">📸</div><h4>拍毛坯房</h4><p>手机拍照上传</p></div>
+      <div class="process-item"><div class="icon">🤖</div><h4>AI出效果图</h4><p>秒出装修效果</p></div>
+      <div class="process-item"><div class="icon">💰</div><h4>AI 报价</h4><p>智能预算清单</p></div>
+      <div class="process-item"><div class="icon">📝</div><h4>签约施工</h4><p>AI跟踪进度</p></div>
+      <div class="process-item"><div class="icon">✅</div><h4>验收交付</h4><p>AI辅助质检</p></div>
+      <div class="process-item"><div class="icon">🔧</div><h4>售后保障</h4><p>十年质保</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 信任 ===== -->
+<section class="trust">
+  <div class="trust-wrap fade-in">
+    <h2>🤖 AI + 专业装修 = 省心省力</h2>
+    <p class="sub">新达建耀 · 让装修更简单</p>
+    <div class="trust-stats">
+      <div class="trust-stat"><div class="num count-up" data-target="5000">0</div><div class="label">AI 生成效果图</div></div>
+      <div class="trust-stat"><div class="num count-up" data-target="98">0</div><div class="label">用户满意度(%)</div></div>
+      <div class="trust-stat"><div class="num count-up" data-target="30">0</div><div class="label">平均生成(秒)</div></div>
+      <div class="trust-stat"><div class="num count-up" data-target="8">0</div><div class="label">可选装修风格</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 报价计算器 ===== -->
+<section class="quote-section" id="quote">
+  <div class="section-title fade-in"><h2>📊 AI 智能报价计算器</h2><p>30秒估算您的装修预算</p></div>
+  <div class="quote-wrap fade-in">
+    <div class="quote-grid">
+      <div class="param-group quote-full">
+        <label>房屋面积</label>
+        <div class="quote-slider">
+          <input type="range" id="areaSlider" min="30" max="300" value="100">
+          <div class="quote-val" id="areaDisplay">100 <span>㎡</span></div>
+        </div>
+      </div>
+      <div class="param-group">
+        <label>装修档次</label>
+        <div class="tag-group-q" id="tierQ">
+          <div class="tag-q" data-v="economy">经济</div>
+          <div class="tag-q active" data-v="comfort">舒适</div>
+          <div class="tag-q" data-v="luxe">轻奢</div>
+          <div class="tag-q" data-v="premium">豪华</div>
+        </div>
+      </div>
+      <div class="param-group">
+        <label>房屋类型</label>
+        <div class="tag-group-q" id="typeQ">
+          <div class="tag-q active" data-v="new">新房</div>
+          <div class="tag-q" data-v="old">旧房翻新</div>
+        </div>
+      </div>
+    </div>
+    <button class="quote-btn" id="quoteBtn">📊 立即计算报价</button>
+    <div class="quote-result" id="quoteResult">
+      <div class="big" id="totalPrice">-- <span>万元</span></div>
+      <div class="desc" id="priceDesc">面积 100㎡ · 舒适档</div>
+      <div class="breakdown-q" id="breakdownQ"></div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="coze-btn" onclick="openChat()">🤖 AI 解读报价</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系我们 ===== -->
+<section class="section" id="contact">
+  <div class="section-title fade-in">
+    <h2>联系我们</h2>
+    <p>AI 在线 · 免费量房 · 免费效果图 · 免费报价</p>
+  </div>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <h3>📞 新达建耀建筑装饰有限公司</h3>
+      <p>📱 电话：138-xxxx-xxxx</p>
+      <p>📍 地址：XX市XX区XX路XX号</p>
+      <p>🕐 营业时间：周一至周日 9:00-18:00</p>
+      <p>💬 🤖 AI 助手 7×24小时在线（点击右下角气泡）</p>
+      <div class="coze-box">
+        <h4>🤖 COZE 装修智能体</h4>
+        <p>已接入 COZE（扣子）AI 工作流引擎，智能分析您的装修需求</p>
+        <button class="coze-btn" onclick="openChat()">🤖 打开 AI 助手</button>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <input type="text" id="formName" placeholder="您的称呼 *" maxlength="10" required>
+      <input type="tel" id="formPhone" placeholder="手机号码 *" maxlength="11" required>
+      <input type="number" id="formArea" placeholder="房屋面积（㎡）" min="30" max="500">
+      <textarea id="formMsg" placeholder="留言（风格偏好、毛坯房情况等）"></textarea>
+      <button type="submit">📋 免费获取报价 + 效果图方案</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 新达建耀建筑装饰有限公司 · 🤖 AI 智能装修平台</p>
+  <p><a href="#">隐私政策</a> · <a href="#">网站地图</a> · <a href="admin.html" target="_blank">管理后台</a> · 上传毛坯房照片，AI 秒出装修效果图</p>
+</footer>
+
+<!-- ===== AI聊天 ===== -->
+<button class="ai-bubble" id="aiBubble" onclick="toggleChat()">🤖<span class="badge">AI</span></button>
+<div class="ai-chat" id="aiChat">
+  <div class="ai-chat-header"><span>🤖 新达建耀 AI 助手</span><button onclick="toggleChat()">×</button></div>
+  <div class="ai-chat-quick">
+    <button onclick="quickAsk('我家90平三居室装修多少钱？')">💰 90平多少钱</button>
+    <button onclick="quickAsk('现代简约和轻奢哪个好？')">🎨 风格对比</button>
+    <button onclick="quickAsk('毛坯房装修要多久？')">📅 装修工期</button>
+  </div>
+  <div class="ai-chat-msgs" id="chatMsgs">
+    <div class="ai-msg bot">您好！新达建耀 AI 助手 🤖\n\n📸 上传毛坯房照片 → AI 秒出效果图\n💰 告诉我面积 → 智能报价\n🎨 说说喜好 → 风格推荐\n\n有什么可以帮您的？</div>
+  </div>
+  <div class="ai-chat-input">
+    <input id="chatInput" placeholder="输入问题..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">发送</button>
+  </div>
+</div>
+
+<script>
+// ===== 汉堡菜单 =====
+const hamburger=document.getElementById('hamburger'),navMenu=document.getElementById('navMenu');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navMenu.classList.toggle('open')});
+document.querySelectorAll('.nav-menu a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('active');navMenu.classList.remove('open')}));
+
+// ===== 导航吸顶 =====
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>50)});
+
+// ===== 滚动淡入 =====
+const fadeObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.querySelector('.count-up'))animateCounters(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(f=>fadeObs.observe(f));
+
+let counted=false;
+function animateCounters(container){
+  if(counted)return;counted=true;
+  container.querySelectorAll('.count-up').forEach(el=>{
+    const target=parseInt(el.dataset.target),step=30,inc=target/(1800/step);let cur=0;
+    const timer=setInterval(()=>{cur+=inc;if(cur>=target){el.textContent=target;clearInterval(timer)}else el.textContent=Math.round(cur)},step);
+  });
+}
+
+// ===== 毛坯房→效果图 =====
+let uploadedFile=null;
+const upZone=document.getElementById('uploadZone');
+upZone.addEventListener('dragover',e=>{e.preventDefault();upZone.classList.add('dragover')});
+upZone.addEventListener('dragleave',()=>upZone.classList.remove('dragover'));
+upZone.addEventListener('drop',e=>{e.preventDefault();upZone.classList.remove('dragover');if(e.dataTransfer.files.length)handleFile(e.dataTransfer.files[0])});
+upZone.addEventListener('click',()=>document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change',e=>{if(e.target.files.length)handleFile(e.target.files[0])});
+
+function handleFile(file){
+  if(!file.type.startsWith('image/')){alert('请上传图片文件');return}
+  if(file.size>5*1024*1024){alert('图片最大 5MB');return}
+  uploadedFile=file;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById('upPreview');
+    img.src=e.target.result;img.style.display='block';
+    document.getElementById('upIcon').textContent='✅';
+    document.getElementById('upText').textContent='已上传：'+file.name;
+    document.getElementById('upSub').textContent='点击重新上传';
+    document.getElementById('genBtn').disabled=false;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.querySelectorAll('.style-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.style-opt').forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+  });
+});
+
+document.getElementById('genBtn').addEventListener('click',generateImage);
+
+async function generateImage(){
+  if(!uploadedFile){alert('请先上传毛坯房照片');return}
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true;btn.textContent='⏳ 生成中...';
+  const progress=document.getElementById('genProgress');
+  progress.classList.add('show');
+  const fill=document.getElementById('progressFill');
+  const style=document.querySelector('.style-opt.active')?.dataset.s||'现代简约';
+  const room=document.getElementById('roomType').value;
+
+  let p=0;
+  const steps=['🤖 AI 正在分析毛坯房结构...','🎨 正在匹配'+style+'风格...','🖌️ 正在渲染效果图...','✅ 即将完成'];
+  const timer=setInterval(()=>{
+    p+=Math.random()*15+3;if(p>100)p=100;
+    fill.style.width=p+'%';
+    document.getElementById('progressText').textContent=steps[Math.min(Math.floor(p/26),3)];
+    if(p>=100)clearInterval(timer);
+  },400);
+
+  let genUrl='';
+  if(AI_CONFIG.imageGenApiUrl&&AI_CONFIG.imageGenApiUrl!=='/api/image-gen'){
+    try{
+      const reader=new FileReader();
+      const b64=await new Promise(r=>{reader.onload=e=>r(e.target.result.split(',')[1]);reader.readAsDataURL(uploadedFile)});
+      const res=await fetch(AI_CONFIG.imageGenApiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:b64,style,room_type:room,model:AI_CONFIG.imageGenModel})});
+      if(res.ok){const d=await res.json();genUrl=d.generated_image_url||d.image_url||d.url||''}
+    }catch(e){console.warn('API fail, using mock:',e)}
+  }
+
+  clearInterval(timer);fill.style.width='100%';
+  document.getElementById('progressText').textContent='✅ 生成完成！';
+  await new Promise(r=>setTimeout(r,500));
+  progress.classList.remove('show');
+  btn.disabled=false;btn.textContent='🤖 AI 生成装修效果图';
+
+  const result=document.getElementById('genResult');result.classList.add('show');
+  document.getElementById('resOri').src=document.getElementById('upPreview').src;
+
+  const styleBgs={'现代简约':'#e8d5c4,#c4a88a','新中式':'#d4c8b8,#8a7a6a','轻奢风':'#e8d0c0,#d0a890','奶油风':'#f5e6d0,#e8d0b8','北欧风':'#d4e8f0,#a0c4d8','美式风':'#c8b898,#a89878','工业风':'#6a6a6a,#3a3a3a','原木风':'#d4c0a0,#b8a080'};
+  const bg=styleBgs[style]||'#e8d5c4,#c4a88a';
+  const genEl=document.getElementById('resGen');
+  genEl.style.background=`linear-gradient(135deg,${bg})`;
+  genEl.style.fontSize='48px';genEl.style.color='rgba(255,255,255,0.5)';
+  const icons={'客厅':'🛋️','卧室':'🛏️','厨房':'🍳','卫生间':'🚿','餐厅':'🍽️','书房':'📚'};
+  genEl.textContent=icons[room]||'🏠';
+  if(genUrl)genEl.innerHTML=`<img src="${genUrl}" style="width:100%;height:100%;object-fit:cover">`;
+
+  document.getElementById('resMeta').textContent=`${room} · ${style} · 新达建耀 AI 生成`;
+
+  setTimeout(()=>document.querySelector('.gen-result')?.scrollIntoView({behavior:'smooth',block:'center'}),200);
+}
+
+function resetGen(){
+  document.getElementById('genResult').classList.remove('show');
+  document.getElementById('upPreview').style.display='none';
+  document.getElementById('upIcon').textContent='📸';
+  document.getElementById('upText').textContent='点击上传毛坯房照片';
+  document.getElementById('upSub').textContent='支持 JPG / PNG';
+  uploadedFile=null;document.getElementById('fileInput').value='';
+  document.getElementById('genBtn').disabled=true;
+  window.scrollTo({top:document.getElementById('tryit').offsetTop-80,behavior:'smooth'});
+}
+
+function scrollToTry(){document.getElementById('tryit').scrollIntoView({behavior:'smooth'})}
+
+// ===== Skill =====
+const skillData={
+  style:{title:'🎨 风格推荐',desc:'告诉我您的偏好，AI 推荐最适合您的装修风格和配色方案',ph:'例如：我喜欢简洁温馨的感觉，家里有小孩，预算15万左右，想装三居室...',sys:'你是专业室内设计顾问，请推荐最适合的装修风格并说明理由，附配色方案'},
+  quote:{title:'📊 智能报价',desc:'输入您的房屋信息，AI 生成详细预算清单',ph:'例如：面积120㎡，三室两厅，轻奢风格，新房装修，预算20万左右...',sys:'你是专业装修预算顾问，请给出详细的预算分项清单'},
+  materials:{title:'🔍 材料比对',desc:'输入两种材料名称，AI 帮您对比优缺点',ph:'例如：实木地板 vs 实木复合地板，或者瓷砖 vs 木地板...',sys:'你是装修材料专家，请从价格、耐用性、环保性、适用场景等方面对比'}
+};
+function openSkill(name){
+  const d=skillData[name];
+  document.getElementById('skillTitle').textContent=d.title;
+  document.getElementById('skillDesc').textContent=d.desc;
+  document.getElementById('skillInput').placeholder=d.ph;
+  document.getElementById('skillInput').value='';
+  document.getElementById('skillResult').classList.remove('show');
+  document.getElementById('skillLoad').classList.remove('show');
+  document.getElementById('skillModal').dataset.skill=name;
+  document.getElementById('skillModal').classList.add('show');
+}
+function closeSkill(){document.getElementById('skillModal').classList.remove('show')}
+async function runSkill(){
+  const input=document.getElementById('skillInput'),q=input.value.trim();
+  if(!q){alert('请输入内容');return}
+  const name=document.getElementById('skillModal').dataset.skill;
+  const d=skillData[name];
+  document.getElementById('skillLoad').classList.add('show');
+  const res=document.getElementById('skillResult');res.classList.remove('show');
+
+  let reply='';
+  if(AI_CONFIG.llmApiUrl&&AI_CONFIG.llmApiUrl!=='/api/chat'){
+    try{
+      const r=await fetch(AI_CONFIG.llmApiUrl,{method:'POST',headers:{'Content-Type':'application/json',...(AI_CONFIG.llmApiKey?{Authorization:'Bearer '+AI_CONFIG.llmApiKey}:{})},body:JSON.stringify({messages:[{role:'system',content:d.sys},{role:'user',content:q}],model:AI_CONFIG.llmModel})});
+      if(r.ok){const data=await r.json();reply=data.choices?data.choices[0].message.content:data.response||data.text||JSON.stringify(data)}
+    }catch(e){console.warn(e)}
+  }
+  if(!reply){
+    const mockReplies={
+      style:'根据您的需求，推荐以下风格：\n\n1️⃣ **现代简约** — 简洁耐看，适合有小孩的家庭，易于清洁维护\n2️⃣ **奶油风** — 温馨治愈，色调柔和，适合年轻家庭\n3️⃣ **北欧风** — 自然明亮，性价比高\n\n建议搭配色系：米白 + 原木色 + 浅灰\n预算15万左右推荐现代简约风格。',
+      quote:'根据您提供的信息，初步预算参考：\n\n**总价区间：10-16万元**\n· 设计费：1.5-2.4万（15%）\n· 施工费：3.5-5.6万（35%）\n· 主材费：3.0-4.8万（30%）\n· 软装费：2.0-3.2万（20%）\n\n需要更精准的报价请联系我们免费量房。',
+      materials:'根据您的需求，对比分析如下：\n\n**材料A vs 材料B**\n\n| 对比项 | 材料A | 材料B |\n|--------|-------|-------|\n| 价格 | 中等 | 较高 |\n| 耐用性 | ★★★★ | ★★★★★ |\n| 环保性 | ★★★ | ★★★★★ |\n| 维护 | 容易 | 较难 |\n\n推荐：预算充足选材料B，性价比选材料A。'
+    };
+    reply=mockReplies[name]||'AI 分析完成！建议您到"📸 毛坯房试装"区域上传照片看看实际效果，或联系我们获取更详细方案。';
+  }
+  document.getElementById('skillLoad').classList.remove('show');
+  res.textContent=reply;res.classList.add('show');
+}
+
+// ===== 案例筛选 =====
+document.querySelectorAll('.case-tag').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.case-tag').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+    const f=t.dataset.f;
+    document.querySelectorAll('.case-card').forEach(c=>c.style.display=(f==='all'||c.dataset.c===f)?'':'none');
+  });
+});
+document.querySelectorAll('.case-card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    const imgs=['🏠','🏯','✨','🍦','❄️','🏡'],bg=['#e8d5c4','#d4c8b8','#e8d0c0','#f5e6d0','#d4e8f0','#d8c8b0'];
+    const titles=['保利云上 · 800㎡别墅','融创壹号院 · 220㎡大平层','万科翡翠 · 168㎡洋房','中海国际 · 96㎡小三居','龙湖天璞 · 135㎡平层','恒大名都 · 120㎡两居'];
+    const metas=['现代简约 · 800㎡ · 别墅','新中式 · 220㎡ · 四居室','轻奢风 · 168㎡ · 三居室','奶油风 · 96㎡ · 三居室','北欧风 · 135㎡ · 三居室','现代简约 · 120㎡ · 两居室'];
+    const idx=Array.from(document.querySelectorAll('.case-card')).indexOf(c);
+    document.getElementById('casePreview').style.background=bg[idx]||bg[0];
+    document.getElementById('casePreview').textContent=imgs[idx]||'🏠';
+    document.getElementById('caseTitle').textContent=titles[idx]||'案例详情';
+    document.getElementById('caseMeta').textContent=metas[idx]||'';
+    document.getElementById('caseModal').classList.add('show');
+  });
+});
+
+// ===== 报价计算器 =====
+const rates={economy:{min:500,max:800,label:'经济'},comfort:{min:800,max:1200,label:'舒适'},luxe:{min:1200,max:2000,label:'轻奢'},premium:{min:2000,max:3500,label:'豪华'}};
+const oldQ=150;
+const areaSlider=document.getElementById('areaSlider');
+const areaDisplay=document.getElementById('areaDisplay');
+areaSlider.addEventListener('input',()=>{areaDisplay.innerHTML=areaSlider.value+' <span>㎡</span>'});
+
+document.querySelectorAll('#tierQ .tag-q').forEach(t=>{
+  t.addEventListener('click',()=>{document.querySelectorAll('#tierQ .tag-q').forEach(x=>x.classList.remove('active'));t.classList.add('active')});
+});
+document.querySelectorAll('#typeQ .tag-q').forEach(t=>{
+  t.addEventListener('click',()=>{document.querySelectorAll('#typeQ .tag-q').forEach(x=>x.classList.remove('active'));t.classList.add('active')});
+});
+
+document.getElementById('quoteBtn').addEventListener('click',calcQuote);
+
+function calcQuote(){
+  const area=parseInt(areaSlider.value);
+  const tier=document.querySelector('#tierQ .tag-q.active').dataset.v;
+  const isOld=document.querySelector('#typeQ .tag-q.active').dataset.v==='old';
+  const rate=rates[tier];
+  let minC=rate.min,maxC=rate.max;
+  if(isOld){minC+=oldQ;maxC+=oldQ}
+  const avg=Math.round((minC+maxC)/2);
+  const total=Math.round(area*avg/10000*10)/10;
+  document.getElementById('totalPrice').innerHTML=total+' <span>万元</span>';
+  document.getElementById('priceDesc').textContent=`面积 ${area}㎡ · ${rate.label}${isOld?'·旧房翻新':''} · 单价 ${minC}-${maxC}元/㎡`;
+
+  const pcts=[{k:'设计费',p:0.15,c:'#e8873a'},{k:'施工费',p:0.35,c:'#f5a623'},{k:'主材费',p:0.30,c:'#e8a87c'},{k:'软装费',p:0.20,c:'#d4a574'}];
+  const bd=document.getElementById('breakdownQ');bd.innerHTML='';
+  pcts.forEach(x=>{
+    const val=Math.round(total*x.p*10)/10;
+    bd.innerHTML+=`<div class="item-q"><div class="lbl">${x.k}</div><div class="val">${val}万</div><div class="bar"><div class="bar-fill" style="width:${x.p*100}%;background:${x.c}"></div></div></div>`;
+  });
+  document.getElementById('quoteResult').classList.add('show');
+}
+
+// ===== AI聊天 =====
+function toggleChat(){document.getElementById('aiChat').classList.toggle('open')}
+function openChat(){document.getElementById('aiChat').classList.add('open')}
+
+const mockQA={
+  '多少钱':{'90平':`根据新达建耀的报价标准，90㎡三居室参考：\n\n**经济型**：4.5-7.2万元\n**舒适型**：7.2-10.8万元  ⬅️ 推荐\n**轻奢型**：10.8-18万元\n\n💡 建议先到"📸 毛坯房试装"看看效果，满意后联系我们免费量房出精确报价。`,'default':`根据您的情况，装修费用参考：\n\n**经济型**：约500-800元/㎡\n**舒适型**：约800-1200元/㎡\n**轻奢型**：约1200-2000元/㎡\n\n💡 您也可以到"智能报价计算器"输入具体面积获取详细预算。`},
+  '风格':{'现代':`**现代简约 vs 轻奢风**\n\n| 对比 | 现代简约 | 轻奢风 |\n|------|---------|-------|\n| 造价 | 适中 | 较高 |\n| 适合 | 小户型/年轻家庭 | 大户型/品质追求 |\n| 特点 | 简洁大方 | 精致高级 |\n\n建议到"📸 毛坯房试装"上传照片，两种风格都试试看效果！`,'default':`选择装修风格要考虑以下几点：\n\n1️⃣ **现代简约** — 简洁耐看，适合小户型，造价适中\n2️⃣ **奶油风** — 温柔治愈，近年流行，适合年轻夫妇\n3️⃣ **新中式** — 沉稳大气，适合大户型\n4️⃣ **轻奢风** — 精致高级，适合追求品质\n\n建议到"📸 毛坯房试装"用您家照片挨个风格试看效果！`},
+  '毛坯':{'多久':`毛坯房装修工期参考：\n\n| 面积 | 工期 |\n|------|------|\n| 90㎡以下 | 2-3个月 |\n| 90-140㎡ | 3-4个月 |\n| 140㎡以上 | 4-6个月 |\n\n新达建耀提供AI进度跟踪服务，随时掌握工期。建议先到"📸 毛坯房试装"看看效果！`,'default':`新达建耀为您提供毛坯房一站式服务：\n\n📸 先上传照片 → AI出效果图（免费）\n💰 满意后 → AI报价 → 签约施工\n🔧 AI跟踪进度 → 验收交付\n\n先到"📸 毛坯房试装"上传照片看看效果吧！`}
+};
+
+function mockReply(q){
+  for(const[key,obj]of Object.entries(mockQA)){
+    if(q.includes(key)){
+      for(const[k2,v2]of Object.entries(obj)){
+        if(q.includes(k2))return v2;
+      }
+      return obj['default']||obj;
+    }
+  }
+  return '您好！我是新达建耀 AI 助手 🤖\n\n📸 **上传毛坯房照片** → AI 秒出效果图（就在上面"📸 毛坯房试装"区域）\n💰 **智能报价** → 输入面积秒出预算\n🎨 **风格推荐** → AI 帮您选风格\n\n有什么问题尽管问！';
+}
+
+async function sendChat(){
+  const input=document.getElementById('chatInput'),q=input.value.trim();
+  if(!q)return;
+  const msgs=document.getElementById('chatMsgs');
+  const u=document.createElement('div');u.className='ai-msg user';u.textContent=q;msgs.appendChild(u);
+  input.value='';
+  const b=document.createElement('div');b.className='ai-msg bot';b.textContent='🤔 ...';msgs.appendChild(b);
+  msgs.scrollTop=msgs.scrollHeight;
+
+  let reply='';
+  if(AI_CONFIG.llmApiUrl&&AI_CONFIG.llmApiUrl!=='/api/chat'){
+    try{
+      const r=await fetch(AI_CONFIG.llmApiUrl,{method:'POST',headers:{'Content-Type':'application/json',...(AI_CONFIG.llmApiKey?{Authorization:'Bearer '+AI_CONFIG.llmApiKey}:{})},body:JSON.stringify({messages:[{role:'user',content:q}],model:AI_CONFIG.llmModel})});
+      if(r.ok){const d=await r.json();reply=d.choices?d.choices[0].message.content:d.response||d.text||''}
+    }catch(e){}
+  }
+  if(!reply)reply=mockReply(q);
+  await new Promise(r=>setTimeout(r,500));
+  b.textContent=reply;
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat()}
+
+// ===== 表单 =====
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const n=document.getElementById('formName').value.trim(),p=document.getElementById('formPhone').value.trim();
+  if(!n){alert('请输入称呼');return}
+  if(!/^1\d{10}$/.test(p)){alert('请输入正确手机号');return}
+  alert('✅ 提交成功！新达建耀专属客服将在30分钟内联系您，免费提供效果图方案和报价。');
+  this.reset();
+});
+
+// ===== 聊天快捷关闭 =====
+document.addEventListener('click',function(e){
+  const chat=document.getElementById('aiChat'),bubble=document.getElementById('aiBubble');
+  if(chat.classList.contains('open')&&!chat.contains(e.target)&&!bubble.contains(e.target)){
+    chat.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

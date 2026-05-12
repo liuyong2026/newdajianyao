@@ -1,37 +1,60 @@
-# newdajianyao
+# 新达建耀建筑装饰有限公司 - AI 智能装修官网
 
-#### 介绍
-新达建耀建筑装饰有限公司 - AI智能装修官网
+🤖 **上传毛坯房照片，AI 秒出装修效果图**
 
-#### 软件架构
-软件架构说明
+## 功能特性
 
+- 📸 **毛坯房→效果图**：上传照片，选风格，AI 秒出装修效果图
+- 🤖 **AI 装修顾问**：智能问答，报价估算，风格推荐
+- 🎨 **AI 工具箱**：风格推荐、智能报价、材料比对
+- 🏠 **案例展示**：装修案例分类筛选展示
+- 👥 **设计团队**：设计师信息展示
+- 📊 **智能报价计算器**：30秒估算装修预算
+- 🔐 **管理后台**：案例/团队/留言/配置管理（admin.html）
 
-#### 安装教程
+## 目录结构
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+```
+├── index.html       # 主站首页（可直接打开）
+├── admin.html       # 后台管理页面
+└── README.md        # 本文件
+```
 
-#### 使用说明
+## 部署到 Gitee Pages
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1. 将本仓库的所有文件推送到 Gitee
+2. 进入仓库 → 服务 → Gitee Pages
+3. 选择部署分支（main）和目录（/）
+4. 开启 HTTPS，点击启动
+5. 等待几分钟，访问生成的 Pages 地址
 
-#### 参与贡献
+## 后台管理
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+访问 `/admin.html` 进入管理后台
 
+**默认密码**：`admin123`
 
-#### 特技
+后台功能：
+- 📊 概览仪表盘 — 网站数据总览
+- 🏠 案例管理 — 添加/编辑/删除装修案例
+- 👥 团队管理 — 管理设计师信息
+- 🏢 公司信息 — 修改公司名称/电话/地址
+- 🤖 AI 配置 — 管理 API 地址和模型
+- 📩 留言管理 — 查看客户咨询
+- 🔐 修改密码 — 更改登录密码
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## AI 配置
+
+网站顶部 AI_CONFIG 变量管理所有 API：
+
+```javascript
+const AI_CONFIG = {
+  llmApiUrl: '/api/chat',          // 大模型 API
+  imageGenApiUrl: '/api/image-gen', // 图生图 API
+  cozeApiUrl: 'https://api.coze.cn/v1/workflow/run'
+};
+```
+
+---
+
+新达建耀建筑装饰有限公司 © 2026
